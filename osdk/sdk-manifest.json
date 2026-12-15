@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-eigyo-list-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiEigyoList",
+  "ontologySha256": "d35c1de3368e0adf2714c65ab9cfbac7c3b94eec0d3dbb363303ba165b214e71",
+  "ontologyMetadataSha256": "c8a5b39f6ccfad70beac97693f6441421450ace31e7b790c758f0d4d14397cf6",
+  "sdkTreeSha256": "015394c9784bddf75207b6e88c0f7e3e06d59b8528ce806dd0ff02f47f41a0bc",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2ef65c819a9e6b9eeeb306e109f7f7499398eb5a0de2cfc729988b8f8bb51f44"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e75c54ba371e01006c4e561546488abd89ce3acb17b2cc5bbd0035fd4940763a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4fb3a4e0796ddada6e828a19f33cf535756b8ea69b5e4179dab5988dc64a3c8c"
+    },
+    {
+      "path": "sdk/ontology/actions/activateProcessingCell.ts",
+      "sha256": "497c537cc8a1bc6996679c43f66c8c5676cedd861c2db67dc4bd0d95a0f378fa"
+    },
+    {
+      "path": "sdk/ontology/actions/classifyByIsic.ts",
+      "sha256": "1ab6f821dea36aab1c43723ecfaa39fd0ea0c93cd1864f101e993cb81b7869b1"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmBlueprintMatch.ts",
+      "sha256": "1a15fdf59b8c5ef6c81627de4260f3e9e589269f3b16ffc1a1063903adc0cad4"
+    },
+    {
+      "path": "sdk/ontology/actions/matchToBlueprint.ts",
+      "sha256": "9c082208317f237d07433179252d38724f09307d51624066d062801fe3326149"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshReceiptEntry.ts",
+      "sha256": "a495a38d8cce073a729fd6b57559f0e66de28e13695da450ff9e2f11fb1c170b"
+    },
+    {
+      "path": "sdk/ontology/actions/registerEigyoRecord.ts",
+      "sha256": "f3533816ce004ed37a9108ef96b95456dc4a505ad0370ccccb69286013e72bb9"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0d1372696244448d66dc8c6d62add403cb6b6fefcb27d36c12490a935067826e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "53e7dd8b5a1ad294685d3f3393d16dd79840610b4bd24021e00b5555d295e8dd"
+    },
+    {
+      "path": "sdk/ontology/objects/BlueprintMatch.ts",
+      "sha256": "e47c69f6a557a435fd1214ddf54446c789c2430e6579d5b4688b633998c70a20"
+    },
+    {
+      "path": "sdk/ontology/objects/CellDefinition.ts",
+      "sha256": "f05e2d79e4f44bb380e4ec1152e1ccc05e496ded58363120a00a0dfab8c17058"
+    },
+    {
+      "path": "sdk/ontology/objects/EigyoRecord.ts",
+      "sha256": "62b8ab686589c223f663df78d0f6d2cb3699c77ffb9509ab5ebb8565ca5dd9e8"
+    },
+    {
+      "path": "sdk/ontology/objects/IsgyoClassification.ts",
+      "sha256": "2de90a5578fca13be1fbe517494242ac094d0ab425340384865a7c18a04c4aaa"
+    },
+    {
+      "path": "sdk/ontology/objects/ReceiptEntry.ts",
+      "sha256": "2fe3d46dd53c6c6936356e7cfd1ce1b477e629b48d86db77e91a82a6c826a0f5"
+    },
+    {
+      "path": "sdk/ontology/objects/ResidentEntry.ts",
+      "sha256": "e4402321b96524192554033b442921fbe30712a0cd828e37ca68bb5f53a0df46"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

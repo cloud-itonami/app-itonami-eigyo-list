@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-eigyo-list
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.eigyolist.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-eigyo-list")
+  (:iri-base "https://itonami.cloud/ns/eigyo-list#")
+
+  (class :eigyo-list/EigyoRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:eigyo-list/DomainGovernedArtifact])
+    (:primary-key :eigyo-list/entityId)
+    (:required [:eigyo-list/entityId :eigyo-list/osmUrl :eigyo-list/site :eigyo-list/hasEmail :eigyo-list/hasPhone :eigyo-list/observedAt])
+    (:invariant "An EigyoRecord must never contain email address or phone number string values; only hasEmail and hasPhone booleans are permitted. Contact va")
+    (:meaning "governor"))
+
+  (class :eigyo-list/IsgyoClassification
+    (:extends [:kotoba/Resource])
+    (:implements [:eigyo-list/DomainGovernedArtifact])
+    (:primary-key :eigyo-list/isicCode)
+    (:required [:eigyo-list/isicCode :eigyo-list/sectionLabel :eigyo-list/divisionLabel :eigyo-list/groupLabel :eigyo-list/entityId])
+    (:invariant "ISIC classification must be derived exclusively from OSM-declared industry tags. Industry inference from business name, URL, or other heuris")
+    (:meaning "taxonomy"))
+
+  (class :eigyo-list/BlueprintMatch
+    (:extends [:kotoba/Resource])
+    (:implements [:eigyo-list/DomainGovernedArtifact])
+    (:primary-key :eigyo-list/matchId)
+    (:required [:eigyo-list/matchId :eigyo-list/blueprintId :eigyo-list/matchScore :eigyo-list/isConfirmed :eigyo-list/matchedAt :eigyo-list/entityId])
+    (:invariant "A BlueprintMatch record indicates alignment with a blueprint but does not constitute eligibility for contact. Eligibility determination must")
+    (:meaning "eligibility"))
+
+  (class :eigyo-list/ReceiptEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:eigyo-list/DomainGovernedArtifact])
+    (:primary-key :eigyo-list/receiptKey)
+    (:required [:eigyo-list/receiptKey :eigyo-list/countryCode :eigyo-list/cityName :eigyo-list/districtName :eigyo-list/recordCount :eigyo-list/entityId])
+    (:invariant "ReceiptEntry serves as a targeting index only. It must not be used as a bulk contact extraction mechanism; individual contact retrieval requ")
+    (:meaning "indexer"))
+
+  (class :eigyo-list/ResidentEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:eigyo-list/DomainGovernedArtifact])
+    (:primary-key :eigyo-list/residentKey)
+    (:required [:eigyo-list/residentKey :eigyo-list/regionCode :eigyo-list/populationEstimate :eigyo-list/lastRefreshedAt :eigyo-list/entityId])
+    (:invariant "Each CellDefinition must declare explicit inputSource and outputTarget boundaries. No cell may silently consume data from a cell it does not")
+    (:meaning "pipeline"))
+
+  (class :eigyo-list/CellDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:eigyo-list/DomainGovernedArtifact])
+    (:primary-key :eigyo-list/cellId)
+    (:required [:eigyo-list/cellId :eigyo-list/cellName :eigyo-list/inputSource :eigyo-list/outputTarget :eigyo-list/isActive :eigyo-list/matchId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A definition of a processing cell in the Clojure CLI pipeline, describing a unit of computation or data transformation."))
+
+  (relation :eigyo-list/classifiedByIsgyo
+    (:from :eigyo-list/EigyoRecord)
+    (:to :eigyo-list/IsgyoClassification)
+    (:foreign-key :eigyo-list/entityId))
+
+  (relation :eigyo-list/matchedToBlueprint
+    (:from :eigyo-list/EigyoRecord)
+    (:to :eigyo-list/BlueprintMatch)
+    (:foreign-key :eigyo-list/entityId))
+
+  (relation :eigyo-list/indexedUnderReceipt
+    (:from :eigyo-list/EigyoRecord)
+    (:to :eigyo-list/ReceiptEntry)
+    (:foreign-key :eigyo-list/entityId))
+
+  (relation :eigyo-list/aggregatedInResident
+    (:from :eigyo-list/EigyoRecord)
+    (:to :eigyo-list/ResidentEntry)
+    (:foreign-key :eigyo-list/entityId))
+
+  (relation :eigyo-list/processedByCell
+    (:from :eigyo-list/BlueprintMatch)
+    (:to :eigyo-list/CellDefinition)
+    (:foreign-key :eigyo-list/matchId))
+
+  (action :eigyo-list/register-eigyo-record
+    (:target :eigyo-list/EigyoRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new business entity from an OpenStreetMap declaration into the directory, mapping its declared facets to the record schema."))
+
+  (action :eigyo-list/classify-by-isic
+    (:target :eigyo-list/EigyoRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign an ISIC classification to an EigyoRecord based on the OSM-declared industry tags, without inferring from name or URL."))
+
+  (action :eigyo-list/match-to-blueprint
+    (:target :eigyo-list/BlueprintMatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compute a blueprint match between an EigyoRecord and a cloud-itonami blueprint, producing a scored alignment record."))
+
+  (action :eigyo-list/refresh-receipt-entry
+    (:target :eigyo-list/ReceiptEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the record count and metadata for a geographic receipt entry after new EigyoRecords have been indexed."))
+
+  (action :eigyo-list/confirm-blueprint-match
+    (:target :eigyo-list/BlueprintMatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Manually confirm a computed blueprint match, marking it as verified for downstream pipeline use."))
+
+  (action :eigyo-list/activate-processing-cell
+    (:target :eigyo-list/CellDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Toggle a processing cell definition to active or inactive state within the Clojure CLI pipeline."))
+
+)
