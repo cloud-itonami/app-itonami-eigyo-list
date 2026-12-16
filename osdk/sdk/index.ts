@@ -1,10 +1,9 @@
 export {
-  activateProcessingCell,
-  classifyByIsic,
-  confirmBlueprintMatch,
-  matchToBlueprint,
-  refreshReceiptEntry,
+  completeShuushuuRun,
+  initiateShuushuuRun,
+  mapIsicClassification,
   registerEigyoRecord,
+  reviewBlueprintMatch,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -13,11 +12,12 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   BlueprintMatch,
-  CellDefinition,
   EigyoRecord,
-  IsgyoClassification,
-  ReceiptEntry,
-  ResidentEntry,
+  RepositoryAnchor,
+  IshikiClassification,
+  SekaiShushuDomain,
+  ShuushuuRun,
+  ShuzokuRegion,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

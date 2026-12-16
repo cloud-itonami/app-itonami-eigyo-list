@@ -6,117 +6,122 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-eigyo-list")
   (:iri-base "https://itonami.cloud/ns/eigyo-list#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :eigyo-list/EigyoRecord
     (:extends [:kotoba/Resource])
-    (:implements [:eigyo-list/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :eigyo-list/entityId)
-    (:required [:eigyo-list/entityId :eigyo-list/osmUrl :eigyo-list/site :eigyo-list/hasEmail :eigyo-list/hasPhone :eigyo-list/observedAt])
-    (:invariant "An EigyoRecord must never contain email address or phone number string values; only hasEmail and hasPhone booleans are permitted. Contact va")
-    (:meaning "governor"))
+    (:required [:eigyo-list/entityId :eigyo-list/osmUrl :eigyo-list/site :eigyo-list/isicCode :eigyo-list/hasEmail :eigyo-list/hasPhone :eigyo-list/observedAt :eigyo-list/runId])
+    (:invariant "hasEmail and hasPhone must be boolean; no string property may contain raw contact information.")
+    (:meaning "Enforces that no contact values (email, phone) are stored in EigyoRecord; only presence flags and source URLs are permitted."))
 
-  (class :eigyo-list/IsgyoClassification
+  (class :eigyo-list/IshikiClassification
     (:extends [:kotoba/Resource])
-    (:implements [:eigyo-list/DomainGovernedArtifact])
-    (:primary-key :eigyo-list/isicCode)
-    (:required [:eigyo-list/isicCode :eigyo-list/sectionLabel :eigyo-list/divisionLabel :eigyo-list/groupLabel :eigyo-list/entityId])
-    (:invariant "ISIC classification must be derived exclusively from OSM-declared industry tags. Industry inference from business name, URL, or other heuris")
-    (:meaning "taxonomy"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :eigyo-list/classificationId)
+    (:required [:eigyo-list/classificationId :eigyo-list/labelJa :eigyo-list/labelEn :eigyo-list/hierarchyLevel :eigyo-list/entityId])
+    (:invariant "EigyoRecord.isicCode must reference an existing IshikiClassification.classificationId.")
+    (:meaning "Validates that ISIC codes assigned to EigyoRecord conform to the ISIC revision in use and exist in IshikiClassification."))
 
   (class :eigyo-list/BlueprintMatch
     (:extends [:kotoba/Resource])
-    (:implements [:eigyo-list/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :eigyo-list/matchId)
-    (:required [:eigyo-list/matchId :eigyo-list/blueprintId :eigyo-list/matchScore :eigyo-list/isConfirmed :eigyo-list/matchedAt :eigyo-list/entityId])
-    (:invariant "A BlueprintMatch record indicates alignment with a blueprint but does not constitute eligibility for contact. Eligibility determination must")
-    (:meaning "eligibility"))
+    (:required [:eigyo-list/matchId :eigyo-list/blueprintId :eigyo-list/matchConfidence :eigyo-list/reviewedAt :eigyo-list/entityId])
+    (:invariant "BlueprintMatch.governanceStatus must be one of: pending, approved, rejected, expired.")
+    (:meaning "Controls the lifecycle of BlueprintMatch records, ensuring only approved matches can be referenced by downstream prospecting pipelines."))
 
-  (class :eigyo-list/ReceiptEntry
+  (class :eigyo-list/ShuzokuRegion
     (:extends [:kotoba/Resource])
-    (:implements [:eigyo-list/DomainGovernedArtifact])
-    (:primary-key :eigyo-list/receiptKey)
-    (:required [:eigyo-list/receiptKey :eigyo-list/countryCode :eigyo-list/cityName :eigyo-list/districtName :eigyo-list/recordCount :eigyo-list/entityId])
-    (:invariant "ReceiptEntry serves as a targeting index only. It must not be used as a bulk contact extraction mechanism; individual contact retrieval requ")
-    (:meaning "indexer"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :eigyo-list/regionId)
+    (:required [:eigyo-list/regionId :eigyo-list/regionNameJa :eigyo-list/regionNameEn :eigyo-list/populationEstimate :eigyo-list/entityId :eigyo-list/matchId])
+    (:invariant "ShuushuuRun.recordsCollected must equal the count of EigyoRecord instances linked via shuushuuRunProduced.")
+    (:meaning "Ensures collection runs are idempotent and that record counts are consistent with the actual linked EigyoRecord count."))
 
-  (class :eigyo-list/ResidentEntry
+  (class :eigyo-list/ShuushuuRun
     (:extends [:kotoba/Resource])
-    (:implements [:eigyo-list/DomainGovernedArtifact])
-    (:primary-key :eigyo-list/residentKey)
-    (:required [:eigyo-list/residentKey :eigyo-list/regionCode :eigyo-list/populationEstimate :eigyo-list/lastRefreshedAt :eigyo-list/entityId])
-    (:invariant "Each CellDefinition must declare explicit inputSource and outputTarget boundaries. No cell may silently consume data from a cell it does not")
-    (:meaning "pipeline"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :eigyo-list/runId)
+    (:required [:eigyo-list/runId :eigyo-list/startedAt :eigyo-list/completedAt :eigyo-list/recordsCollected :eigyo-list/isicMappedCount :eigyo-list/runStatus])
+    (:invariant "Each EigyoRecord must have exactly one eigyoInRegion link; BlueprintMatch.region must match the EigyoRecord's region.")
+    (:meaning "Guarantees that every EigyoRecord is scoped to exactly one ShuzokuRegion and that blueprint matches respect regional applicability."))
 
-  (class :eigyo-list/CellDefinition
-    (:extends [:kotoba/Resource])
-    (:implements [:eigyo-list/DomainGovernedArtifact])
-    (:primary-key :eigyo-list/cellId)
-    (:required [:eigyo-list/cellId :eigyo-list/cellName :eigyo-list/inputSource :eigyo-list/outputTarget :eigyo-list/isActive :eigyo-list/matchId])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A definition of a processing cell in the Clojure CLI pipeline, describing a unit of computation or data transformation."))
-
-  (relation :eigyo-list/classifiedByIsgyo
+  (relation :eigyo-list/eigyoHasIshiki
     (:from :eigyo-list/EigyoRecord)
-    (:to :eigyo-list/IsgyoClassification)
+    (:to :eigyo-list/IshikiClassification)
     (:foreign-key :eigyo-list/entityId))
 
-  (relation :eigyo-list/matchedToBlueprint
+  (relation :eigyo-list/eigyoHasBlueprintMatch
     (:from :eigyo-list/EigyoRecord)
     (:to :eigyo-list/BlueprintMatch)
     (:foreign-key :eigyo-list/entityId))
 
-  (relation :eigyo-list/indexedUnderReceipt
+  (relation :eigyo-list/eigyoInRegion
     (:from :eigyo-list/EigyoRecord)
-    (:to :eigyo-list/ReceiptEntry)
+    (:to :eigyo-list/ShuzokuRegion)
     (:foreign-key :eigyo-list/entityId))
 
-  (relation :eigyo-list/aggregatedInResident
-    (:from :eigyo-list/EigyoRecord)
-    (:to :eigyo-list/ResidentEntry)
-    (:foreign-key :eigyo-list/entityId))
-
-  (relation :eigyo-list/processedByCell
+  (relation :eigyo-list/blueprintMatchInRegion
     (:from :eigyo-list/BlueprintMatch)
-    (:to :eigyo-list/CellDefinition)
+    (:to :eigyo-list/ShuzokuRegion)
     (:foreign-key :eigyo-list/matchId))
+
+  (relation :eigyo-list/shuushuuRunProduced
+    (:from :eigyo-list/ShuushuuRun)
+    (:to :eigyo-list/EigyoRecord)
+    (:foreign-key :eigyo-list/runId))
+
+  (cross-relation :eigyo-list/eigyoListToRepositoryAnchor
+    (:from :eigyo-list/EigyoRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :eigyo-list/repositoryAnchorId))
+
+  (cross-relation :eigyo-list/eigyoListToCanonicalParent
+    (:from :eigyo-list/EigyoRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :eigyo-list/canonicalTargetId))
 
   (action :eigyo-list/register-eigyo-record
     (:target :eigyo-list/EigyoRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new business entity from an OpenStreetMap declaration into the directory, mapping its declared facets to the record schema."))
+    (:meaning "Create a new business record from an OSM observation, enforcing that no contact values are stored."))
 
-  (action :eigyo-list/classify-by-isic
+  (action :eigyo-list/map-isic-classification
     (:target :eigyo-list/EigyoRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assign an ISIC classification to an EigyoRecord based on the OSM-declared industry tags, without inferring from name or URL."))
+    (:meaning "Assign or update the ISIC classification for a business record based on OSM tag mapping."))
 
-  (action :eigyo-list/match-to-blueprint
+  (action :eigyo-list/review-blueprint-match
     (:target :eigyo-list/BlueprintMatch)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Compute a blueprint match between an EigyoRecord and a cloud-itonami blueprint, producing a scored alignment record."))
+    (:meaning "Approve, reject, or expire a blueprint match after governance review."))
 
-  (action :eigyo-list/refresh-receipt-entry
-    (:target :eigyo-list/ReceiptEntry)
+  (action :eigyo-list/initiate-shuushuu-run
+    (:target :eigyo-list/ShuushuuRun)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Update the record count and metadata for a geographic receipt entry after new EigyoRecords have been indexed."))
+    (:meaning "Start a new OSM data collection run scoped to a region and ISIC code set."))
 
-  (action :eigyo-list/confirm-blueprint-match
-    (:target :eigyo-list/BlueprintMatch)
+  (action :eigyo-list/complete-shuushuu-run
+    (:target :eigyo-list/ShuushuuRun)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Manually confirm a computed blueprint match, marking it as verified for downstream pipeline use."))
-
-  (action :eigyo-list/activate-processing-cell
-    (:target :eigyo-list/CellDefinition)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Toggle a processing cell definition to active or inactive state within the Clojure CLI pipeline."))
+    (:meaning "Mark a collection run as completed and record final counts."))
 
 )

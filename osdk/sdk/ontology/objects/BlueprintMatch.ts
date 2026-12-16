@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EigyoRecord } from './EigyoRecord.js';
-import type { CellDefinition } from './CellDefinition.js';
+import type { ShuzokuRegion } from './ShuzokuRegion.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,21 +19,23 @@ import type {
 export namespace BlueprintMatch {
   export type PropertyKeys =
     | 'blueprintId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isConfirmed'
-    | 'matchedAt'
+    | 'matchConfidence'
     | 'matchId'
-    | 'matchScore'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly matchedRecord: $SingleLinkAccessor<EigyoRecord>;
-    readonly processingCells: CellDefinition.ObjectSet;
+    readonly applicableMatches: ShuzokuRegion.ObjectSet;
+    readonly match: $SingleLinkAccessor<EigyoRecord>;
   }
 
   export interface Props {
@@ -43,6 +45,12 @@ export namespace BlueprintMatch {
      *   display name: 'BlueprintId'
      */
     readonly blueprintId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +84,9 @@ export namespace BlueprintMatch {
     /**
      *   property status: active
      *
-     *   display name: 'IsConfirmed'
+     *   display name: 'MatchConfidence'
      */
-    readonly isConfirmed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MatchedAt'
-     */
-    readonly matchedAt: $PropType['timestamp'] | undefined;
+    readonly matchConfidence: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +96,21 @@ export namespace BlueprintMatch {
     /**
      *   property status: active
      *
-     *   display name: 'MatchScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly matchScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewedAt'
+     */
+    readonly reviewedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface BlueprintMatch extends $ObjectTypeDefinition {
     strictProps: BlueprintMatch.StrictProps;
     requiredProps: 'matchId';
     apiName: 'BlueprintMatch';
-    description: 'A record of how an EigyoRecord aligns with a cloud-itonami blueprint, indicating relevance and match confidence.';
+    description: 'A record of how a business record aligns with a cloud-itonami-isic-NNNN blueprint, including match confidence and governance status.';
     displayName: 'Blueprint Match';
     icon: {
       type: 'blueprint';
@@ -148,14 +162,14 @@ export interface BlueprintMatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matchedRecord: $ObjectMetadata.Link<EigyoRecord, false>;
-      processingCells: $ObjectMetadata.Link<CellDefinition, true>;
+      applicableMatches: $ObjectMetadata.Link<ShuzokuRegion, true>;
+      match: $ObjectMetadata.Link<EigyoRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'matchId';
@@ -167,6 +181,12 @@ export interface BlueprintMatch extends $ObjectTypeDefinition {
        *   display name: 'BlueprintId'
        */
       blueprintId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +220,9 @@ export interface BlueprintMatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConfirmed'
+       *   display name: 'MatchConfidence'
        */
-      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MatchedAt'
-       */
-      matchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      matchConfidence: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +232,21 @@ export interface BlueprintMatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MatchScore'
+       *   display name: 'OntologyVerificationState'
        */
-      matchScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewedAt'
+       */
+      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

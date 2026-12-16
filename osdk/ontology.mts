@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-eigyo-list under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objEigyoRecord = defineObject({
   apiName: "EigyoRecord",
-  displayName: "Eigyo Record",
-  pluralDisplayName: "Eigyo Records",
-  description: "A single business entity declared in OpenStreetMap, representing who exists, what trade they conduct, and which facets they have publicly declared.",
+  displayName: "Business Record",
+  pluralDisplayName: "Business Records",
+  description: "A single business entity declared in OpenStreetMap, mapped to ISIC classification. Holds only presence flags for contact channels, never raw values.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,36 +136,44 @@ export const objEigyoRecord = defineObject({
     entityId: str(),
     osmUrl: str(),
     site: str(),
+    isicCode: str(),
     hasEmail: bool(),
     hasPhone: bool(),
     observedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    runId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objIsgyoClassification = defineObject({
-  apiName: "IsgyoClassification",
-  displayName: "Isgyo Classification",
-  pluralDisplayName: "Isgyo Classifications",
-  description: "An ISIC (International Standard Industrial Classification) code entry used to categorize business activity types.",
-  primaryKeyPropertyApiName: "isicCode",
-  titlePropertyApiName: "isicCode",
+export const objIshikiClassification = defineObject({
+  apiName: "IshikiClassification",
+  displayName: "ISIC Classification",
+  pluralDisplayName: "ISIC Classifications",
+  description: "An ISIC industry classification code with its label and hierarchy level, used to categorize business records.",
+  primaryKeyPropertyApiName: "classificationId",
+  titlePropertyApiName: "classificationId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    isicCode: str(),
-    sectionLabel: str(),
-    divisionLabel: str(),
-    groupLabel: str(),
+    classificationId: str(),
+    labelJa: str(),
+    labelEn: str(),
+    hierarchyLevel: int(),
     entityId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,99 +183,84 @@ export const objBlueprintMatch = defineObject({
   apiName: "BlueprintMatch",
   displayName: "Blueprint Match",
   pluralDisplayName: "Blueprint Matchs",
-  description: "A record of how an EigyoRecord aligns with a cloud-itonami blueprint, indicating relevance and match confidence.",
+  description: "A record of how a business record aligns with a cloud-itonami-isic-NNNN blueprint, including match confidence and governance status.",
   primaryKeyPropertyApiName: "matchId",
   titlePropertyApiName: "matchId",
   implementsInterfaces: interfaceMapping,
   properties: {
     matchId: str(),
     blueprintId: str(),
-    matchScore: dbl(),
-    isConfirmed: bool(),
-    matchedAt: ts(),
+    matchConfidence: dbl(),
+    reviewedAt: ts(),
     entityId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objReceiptEntry = defineObject({
-  apiName: "ReceiptEntry",
-  displayName: "Receipt Entry",
-  pluralDisplayName: "Receipt Entrys",
-  description: "A geographic receipt record keyed by ISO 3166-1 alpha-2 country code and city/district, used to organize the global directory by location.",
-  primaryKeyPropertyApiName: "receiptKey",
-  titlePropertyApiName: "receiptKey",
+export const objShuzokuRegion = defineObject({
+  apiName: "ShuzokuRegion",
+  displayName: "Region",
+  pluralDisplayName: "Regions",
+  description: "A geographic region (country or sub-national area) used to scope business records and blueprint applicability.",
+  primaryKeyPropertyApiName: "regionId",
+  titlePropertyApiName: "regionId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    receiptKey: str(),
-    countryCode: str(),
-    cityName: str(),
-    districtName: str(),
-    recordCount: int(),
-    entityId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objResidentEntry = defineObject({
-  apiName: "ResidentEntry",
-  displayName: "Resident Entry",
-  pluralDisplayName: "Resident Entrys",
-  description: "A resident-level aggregation record used for the resident.cljk pipeline, grouping businesses by local administrative divisions.",
-  primaryKeyPropertyApiName: "residentKey",
-  titlePropertyApiName: "residentKey",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    residentKey: str(),
-    regionCode: str(),
+    regionId: str(),
+    regionNameJa: str(),
+    regionNameEn: str(),
     populationEstimate: int(),
-    lastRefreshedAt: ts(),
     entityId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    matchId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objCellDefinition = defineObject({
-  apiName: "CellDefinition",
-  displayName: "Cell Definition",
-  pluralDisplayName: "Cell Definitions",
-  description: "A definition of a processing cell in the Clojure CLI pipeline, describing a unit of computation or data transformation.",
-  primaryKeyPropertyApiName: "cellId",
-  titlePropertyApiName: "cellId",
+export const objShuushuuRun = defineObject({
+  apiName: "ShuushuuRun",
+  displayName: "Collection Run",
+  pluralDisplayName: "Collection Runs",
+  description: "A single execution of the OSM data collection pipeline, tracking scope, duration, and results.",
+  primaryKeyPropertyApiName: "runId",
+  titlePropertyApiName: "runId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    cellId: str(),
-    cellName: str(),
-    inputSource: str(),
-    outputTarget: str(),
-    isActive: bool(),
-    matchId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    runId: str(),
+    startedAt: ts(),
+    completedAt: ts(),
+    recordsCollected: int(),
+    isicMappedCount: int(),
+    runStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkClassifiedByIsgyo = defineLink({
-  apiName: "classifiedByIsgyo",
+export const linkEigyoHasIshiki = defineLink({
+  apiName: "eigyoHasIshiki",
   one: {
     object: objEigyoRecord,
     metadata: {
@@ -234,7 +271,7 @@ export const linkClassifiedByIsgyo = defineLink({
     },
   },
   toMany: {
-    object: objIsgyoClassification,
+    object: objIshikiClassification,
     metadata: {
       apiName: "classification",
       displayName: "classification",
@@ -245,109 +282,155 @@ export const linkClassifiedByIsgyo = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMatchedToBlueprint = defineLink({
-  apiName: "matchedToBlueprint",
+export const linkEigyoHasBlueprintMatch = defineLink({
+  apiName: "eigyoHasBlueprintMatch",
   one: {
     object: objEigyoRecord,
     metadata: {
-      apiName: "blueprintMatches",
-      displayName: "blueprintMatches",
-      pluralDisplayName: "blueprintMatches",
+      apiName: "matchedRecords",
+      displayName: "matchedRecords",
+      pluralDisplayName: "matchedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objBlueprintMatch,
     metadata: {
-      apiName: "matchedRecord",
-      displayName: "matchedRecord",
-      pluralDisplayName: "matchedRecord",
+      apiName: "match",
+      displayName: "match",
+      pluralDisplayName: "match",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkIndexedUnderReceipt = defineLink({
-  apiName: "indexedUnderReceipt",
+export const linkEigyoInRegion = defineLink({
+  apiName: "eigyoInRegion",
   one: {
     object: objEigyoRecord,
     metadata: {
-      apiName: "indexedRecords",
-      displayName: "indexedRecords",
-      pluralDisplayName: "indexedRecords",
+      apiName: "residentRecords",
+      displayName: "residentRecords",
+      pluralDisplayName: "residentRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objReceiptEntry,
+    object: objShuzokuRegion,
     metadata: {
-      apiName: "receiptEntry",
-      displayName: "receiptEntry",
-      pluralDisplayName: "receiptEntry",
+      apiName: "region",
+      displayName: "region",
+      pluralDisplayName: "region",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAggregatedInResident = defineLink({
-  apiName: "aggregatedInResident",
-  one: {
-    object: objEigyoRecord,
-    metadata: {
-      apiName: "residentEntries",
-      displayName: "residentEntries",
-      pluralDisplayName: "residentEntries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objResidentEntry,
-    metadata: {
-      apiName: "aggregatedRecord",
-      displayName: "aggregatedRecord",
-      pluralDisplayName: "aggregatedRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkProcessedByCell = defineLink({
-  apiName: "processedByCell",
+export const linkBlueprintMatchInRegion = defineLink({
+  apiName: "blueprintMatchInRegion",
   one: {
     object: objBlueprintMatch,
     metadata: {
-      apiName: "processingCells",
-      displayName: "processingCells",
-      pluralDisplayName: "processingCells",
+      apiName: "applicableMatches",
+      displayName: "applicableMatches",
+      pluralDisplayName: "applicableMatches",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCellDefinition,
+    object: objShuzokuRegion,
     metadata: {
-      apiName: "processedMatch",
-      displayName: "processedMatch",
-      pluralDisplayName: "processedMatch",
+      apiName: "regionRef4",
+      displayName: "regionRef4",
+      pluralDisplayName: "regionRef4",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "matchId",
 });
 
+export const linkShuushuuRunProduced = defineLink({
+  apiName: "shuushuuRunProduced",
+  one: {
+    object: objShuushuuRun,
+    metadata: {
+      apiName: "collectedRecords",
+      displayName: "collectedRecords",
+      pluralDisplayName: "collectedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEigyoRecord,
+    metadata: {
+      apiName: "producingRun",
+      displayName: "producingRun",
+      pluralDisplayName: "producingRun",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "runId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "eigyoListToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "eigyoListGovernedRecords",
+      displayName: "eigyoListGovernedRecords",
+      pluralDisplayName: "eigyoListGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEigyoRecord,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "eigyoListToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "eigyoListDomainItems",
+      displayName: "eigyoListDomainItems",
+      pluralDisplayName: "eigyoListDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEigyoRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterEigyoRecord = defineCreateObjectAction({
   objectType: objEigyoRecord,
   apiName: "register-eigyo-record",
-  displayName: "Register Eigyo Record",
-  description: "Register a new business entity from an OpenStreetMap declaration into the directory, mapping its declared facets to the record schema.",
+  displayName: "Register Business Record",
+  description: "Create a new business record from an OSM observation, enforcing that no contact values are stored.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     osmUrl: reqStr(),
     site: reqStr(),
-    hasEmail: reqBool(),
+    isicCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -356,17 +439,17 @@ export const actionRegisterEigyoRecord = defineCreateObjectAction({
   },
 });
 
-export const actionClassifyByIsic = defineCreateObjectAction({
+export const actionMapIsicClassification = defineCreateObjectAction({
   objectType: objEigyoRecord,
-  apiName: "classify-by-isic",
-  displayName: "Classify by ISIC",
-  description: "Assign an ISIC classification to an EigyoRecord based on the OSM-declared industry tags, without inferring from name or URL.",
+  apiName: "map-isic-classification",
+  displayName: "Map ISIC Classification",
+  description: "Assign or update the ISIC classification for a business record based on OSM tag mapping.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     osmUrl: reqStr(),
     site: reqStr(),
-    hasEmail: reqBool(),
+    isicCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -375,17 +458,17 @@ export const actionClassifyByIsic = defineCreateObjectAction({
   },
 });
 
-export const actionMatchToBlueprint = defineCreateObjectAction({
+export const actionReviewBlueprintMatch = defineCreateObjectAction({
   objectType: objBlueprintMatch,
-  apiName: "match-to-blueprint",
-  displayName: "Match to Blueprint",
-  description: "Compute a blueprint match between an EigyoRecord and a cloud-itonami blueprint, producing a scored alignment record.",
+  apiName: "review-blueprint-match",
+  displayName: "Review Blueprint Match",
+  description: "Approve, reject, or expire a blueprint match after governance review.",
   status: "active",
   parameterConfiguration: {
     matchId: reqStr(),
     blueprintId: reqStr(),
-    matchScore: reqDbl(),
-    isConfirmed: reqBool(),
+    matchConfidence: reqDbl(),
+    reviewedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -394,17 +477,17 @@ export const actionMatchToBlueprint = defineCreateObjectAction({
   },
 });
 
-export const actionRefreshReceiptEntry = defineCreateObjectAction({
-  objectType: objReceiptEntry,
-  apiName: "refresh-receipt-entry",
-  displayName: "Refresh Receipt Entry",
-  description: "Update the record count and metadata for a geographic receipt entry after new EigyoRecords have been indexed.",
+export const actionInitiateShuushuuRun = defineCreateObjectAction({
+  objectType: objShuushuuRun,
+  apiName: "initiate-shuushuu-run",
+  displayName: "Initiate Collection Run",
+  description: "Start a new OSM data collection run scoped to a region and ISIC code set.",
   status: "active",
   parameterConfiguration: {
-    receiptKey: reqStr(),
-    countryCode: reqStr(),
-    cityName: reqStr(),
-    districtName: reqStr(),
+    runId: reqStr(),
+    startedAt: reqTs(),
+    completedAt: reqTs(),
+    recordsCollected: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -413,36 +496,17 @@ export const actionRefreshReceiptEntry = defineCreateObjectAction({
   },
 });
 
-export const actionConfirmBlueprintMatch = defineCreateObjectAction({
-  objectType: objBlueprintMatch,
-  apiName: "confirm-blueprint-match",
-  displayName: "Confirm Blueprint Match",
-  description: "Manually confirm a computed blueprint match, marking it as verified for downstream pipeline use.",
+export const actionCompleteShuushuuRun = defineCreateObjectAction({
+  objectType: objShuushuuRun,
+  apiName: "complete-shuushuu-run",
+  displayName: "Complete Collection Run",
+  description: "Mark a collection run as completed and record final counts.",
   status: "active",
   parameterConfiguration: {
-    matchId: reqStr(),
-    blueprintId: reqStr(),
-    matchScore: reqDbl(),
-    isConfirmed: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateProcessingCell = defineCreateObjectAction({
-  objectType: objCellDefinition,
-  apiName: "activate-processing-cell",
-  displayName: "Activate Processing Cell",
-  description: "Toggle a processing cell definition to active or inactive state within the Clojure CLI pipeline.",
-  status: "active",
-  parameterConfiguration: {
-    cellId: reqStr(),
-    cellName: reqStr(),
-    inputSource: reqStr(),
-    outputTarget: reqStr(),
+    runId: reqStr(),
+    startedAt: reqTs(),
+    completedAt: reqTs(),
+    recordsCollected: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

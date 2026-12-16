@@ -8,19 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace refreshReceiptEntry {
+export namespace reviewBlueprintMatch {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cityName: {
-      displayName: 'CityName';
+    blueprintId: {
+      displayName: 'BlueprintId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    countryCode: {
-      displayName: 'CountryCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -28,12 +28,6 @@ export namespace refreshReceiptEntry {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    districtName: {
-      displayName: 'DistrictName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,17 +53,35 @@ export namespace refreshReceiptEntry {
       nullable: false;
       type: 'string';
     };
-    receiptKey: {
-      displayName: 'ReceiptKey';
+    matchConfidence: {
+      displayName: 'MatchConfidence';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    matchId: {
+      displayName: 'MatchId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    recordCount: {
-      displayName: 'RecordCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewedAt: {
+      displayName: 'ReviewedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +98,14 @@ export namespace refreshReceiptEntry {
   };
 
   /**
-   * Update the record count and metadata for a geographic receipt entry after new EigyoRecords have been indexed.
+   * Approve, reject, or expire a blueprint match after governance review.
    */
   export interface Params {
-    readonly cityName: ActionParam.PrimitiveType<'string'>;
+    readonly blueprintId: ActionParam.PrimitiveType<'string'>;
 
-    readonly countryCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly districtName: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +115,15 @@ export namespace refreshReceiptEntry {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly receiptKey: ActionParam.PrimitiveType<'string'>;
+    readonly matchConfidence: ActionParam.PrimitiveType<'double'>;
 
-    readonly recordCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly matchId: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace refreshReceiptEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Update the record count and metadata for a geographic receipt entry after new EigyoRecords have been indexed.
+     * Approve, reject, or expire a blueprint match after governance review.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: refreshReceiptEntry.Params,
+      args: reviewBlueprintMatch.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<refreshReceiptEntry.Params>,
+      args: ReadonlyArray<reviewBlueprintMatch.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Update the record count and metadata for a geographic receipt entry after new EigyoRecords have been indexed.
+ * Approve, reject, or expire a blueprint match after governance review.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cityName
- * @param {ActionParam.PrimitiveType<"string">} countryCode
+ * @param {ActionParam.PrimitiveType<"string">} blueprintId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} districtName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} receiptKey
- * @param {ActionParam.PrimitiveType<"integer">} [recordCount]
+ * @param {ActionParam.PrimitiveType<"double">} matchConfidence
+ * @param {ActionParam.PrimitiveType<"string">} matchId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} reviewedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface refreshReceiptEntry extends ActionDefinition<refreshReceiptEntry.Signatures> {
+export interface reviewBlueprintMatch extends ActionDefinition<reviewBlueprintMatch.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'refreshReceiptEntry';
-    description: 'Update the record count and metadata for a geographic receipt entry after new EigyoRecords have been indexed.';
-    displayName: 'Refresh Receipt Entry';
+    apiName: 'reviewBlueprintMatch';
+    description: 'Approve, reject, or expire a blueprint match after governance review.';
+    displayName: 'Review Blueprint Match';
     modifiedEntities: {
-      ReceiptEntry: {
+      BlueprintMatch: {
         created: true;
         modified: false;
       };
     };
-    parameters: refreshReceiptEntry.ParamsDefinition;
-    rid: 'ri.action.refresh-receipt-entry';
+    parameters: reviewBlueprintMatch.ParamsDefinition;
+    rid: 'ri.action.review-blueprint-match';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'refresh-receipt-entry';
+    unsanitizedApiName: 'review-blueprint-match';
 
-    signatures: refreshReceiptEntry.Signatures;
+    signatures: reviewBlueprintMatch.Signatures;
   };
-  apiName: 'refreshReceiptEntry';
+  apiName: 'reviewBlueprintMatch';
   type: 'action';
-  unsanitizedApiName: 'refresh-receipt-entry';
+  unsanitizedApiName: 'review-blueprint-match';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const refreshReceiptEntry: refreshReceiptEntry = {
-  apiName: 'refreshReceiptEntry',
+export const reviewBlueprintMatch: reviewBlueprintMatch = {
+  apiName: 'reviewBlueprintMatch',
   type: 'action',
-  unsanitizedApiName: 'refresh-receipt-entry',
+  unsanitizedApiName: 'review-blueprint-match',
   osdkMetadata: $osdkMetadata,
 };

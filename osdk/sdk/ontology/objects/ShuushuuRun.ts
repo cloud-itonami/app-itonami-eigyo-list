@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BlueprintMatch } from './BlueprintMatch.js';
+import type { EigyoRecord } from './EigyoRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,41 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CellDefinition {
+export namespace ShuushuuRun {
   export type PropertyKeys =
-    | 'cellId'
-    | 'cellName'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inputSource'
-    | 'isActive'
-    | 'matchId'
-    | 'outputTarget'
+    | 'isicMappedCount'
+    | 'ontologyVerificationState'
+    | 'recordsCollected'
+    | 'repositoryAnchorId'
+    | 'runId'
+    | 'runStatus'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processedMatch: $SingleLinkAccessor<BlueprintMatch>;
+    readonly collectedRecords: EigyoRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CellName'
+     *   display name: 'CompletedAt'
      */
-    readonly cellName: $PropType['string'] | undefined;
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +77,45 @@ export namespace CellDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'InputSource'
+     *   display name: 'IsicMappedCount'
      */
-    readonly inputSource: $PropType['string'] | undefined;
+    readonly isicMappedCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MatchId'
+     *   display name: 'RecordsCollected'
      */
-    readonly matchId: $PropType['string'] | undefined;
+    readonly recordsCollected: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutputTarget'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly outputTarget: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunId'
+     */
+    readonly runId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunStatus'
+     */
+    readonly runStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +131,35 @@ export namespace CellDefinition {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CellDefinition, CellDefinition.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<ShuushuuRun, ShuushuuRun.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CellDefinition.Props = keyof CellDefinition.Props,
-  > = $Osdk.Instance<CellDefinition, OPTIONS, K>;
+    K extends keyof ShuushuuRun.Props = keyof ShuushuuRun.Props,
+  > = $Osdk.Instance<ShuushuuRun, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CellDefinition.Props = keyof CellDefinition.Props,
+    K extends keyof ShuushuuRun.Props = keyof ShuushuuRun.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CellDefinition extends $ObjectTypeDefinition {
+export interface ShuushuuRun extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CellDefinition';
-  primaryKeyApiName: 'cellId';
+  apiName: 'ShuushuuRun';
+  primaryKeyApiName: 'runId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CellDefinition.ObjectSet;
-    props: CellDefinition.Props;
-    linksType: CellDefinition.Links;
-    strictProps: CellDefinition.StrictProps;
-    requiredProps: 'cellId';
-    apiName: 'CellDefinition';
-    description: 'A definition of a processing cell in the Clojure CLI pipeline, describing a unit of computation or data transformation.';
-    displayName: 'Cell Definition';
+    objectSet: ShuushuuRun.ObjectSet;
+    props: ShuushuuRun.Props;
+    linksType: ShuushuuRun.Links;
+    strictProps: ShuushuuRun.StrictProps;
+    requiredProps: 'runId';
+    apiName: 'ShuushuuRun';
+    description: 'A single execution of the OSM data collection pipeline, tracking scope, duration, and results.';
+    displayName: 'Collection Run';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +167,30 @@ export interface CellDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processedMatch: $ObjectMetadata.Link<BlueprintMatch, false>;
+      collectedRecords: $ObjectMetadata.Link<EigyoRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'cellId';
+    primaryKeyApiName: 'runId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'CanonicalTargetId'
        */
-      cellId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CellName'
+       *   display name: 'CompletedAt'
        */
-      cellName: $PropertyDef<'string', 'nullable', 'single'>;
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +218,45 @@ export interface CellDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InputSource'
+       *   display name: 'IsicMappedCount'
        */
-      inputSource: $PropertyDef<'string', 'nullable', 'single'>;
+      isicMappedCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MatchId'
+       *   display name: 'RecordsCollected'
        */
-      matchId: $PropertyDef<'string', 'nullable', 'single'>;
+      recordsCollected: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutputTarget'
+       *   display name: 'RepositoryAnchorId'
        */
-      outputTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunId'
+       */
+      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunStatus'
+       */
+      runStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +270,21 @@ export interface CellDefinition extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CellDefinition';
+    rid: 'ri.ShuushuuRun';
     status: 'ACTIVE';
-    titleProperty: 'cellId';
+    titleProperty: 'runId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CellDefinition = {
+export const ShuushuuRun = {
   type: 'object',
-  apiName: 'CellDefinition',
+  apiName: 'ShuushuuRun',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'cellId',
+  primaryKeyApiName: 'runId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CellDefinition',
+    rid: 'ri.ShuushuuRun',
   },
-} satisfies CellDefinition & { internalDoNotUseMetadata: { rid: string } } as CellDefinition;
+} satisfies ShuushuuRun & { internalDoNotUseMetadata: { rid: string } } as ShuushuuRun;

@@ -1,6 +1,7 @@
 export { BlueprintMatch } from './objects/BlueprintMatch.js';
-export { CellDefinition } from './objects/CellDefinition.js';
 export { EigyoRecord } from './objects/EigyoRecord.js';
-export { IsgyoClassification } from './objects/IsgyoClassification.js';
-export { ReceiptEntry } from './objects/ReceiptEntry.js';
-export { ResidentEntry } from './objects/ResidentEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { IshikiClassification } from './objects/IshikiClassification.js';
+export { SekaiShushuDomain } from './objects/SekaiShushuDomain.js';
+export { ShuushuuRun } from './objects/ShuushuuRun.js';
+export { ShuzokuRegion } from './objects/ShuzokuRegion.js';

@@ -15,17 +15,20 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace IsgyoClassification {
+export namespace IshikiClassification {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'classificationId'
     | 'createdAt'
-    | 'divisionLabel'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'groupLabel'
-    | 'isicCode'
-    | 'sectionLabel'
+    | 'hierarchyLevel'
+    | 'labelEn'
+    | 'labelJa'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,15 +40,21 @@ export namespace IsgyoClassification {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DivisionLabel'
+     *   display name: 'ClassificationId'
      */
-    readonly divisionLabel: $PropType['string'] | undefined;
+    readonly classificationId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +82,33 @@ export namespace IsgyoClassification {
     /**
      *   property status: active
      *
-     *   display name: 'GroupLabel'
+     *   display name: 'HierarchyLevel'
      */
-    readonly groupLabel: $PropType['string'] | undefined;
+    readonly hierarchyLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'LabelEn'
      */
-    readonly isicCode: $PropType['string'];
+    readonly labelEn: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectionLabel'
+     *   display name: 'LabelJa'
      */
-    readonly sectionLabel: $PropType['string'] | undefined;
+    readonly labelJa: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace IsgyoClassification {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<IsgyoClassification, IsgyoClassification.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<IshikiClassification, IshikiClassification.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IsgyoClassification.Props = keyof IsgyoClassification.Props,
-  > = $Osdk.Instance<IsgyoClassification, OPTIONS, K>;
+    K extends keyof IshikiClassification.Props = keyof IshikiClassification.Props,
+  > = $Osdk.Instance<IshikiClassification, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IsgyoClassification.Props = keyof IsgyoClassification.Props,
+    K extends keyof IshikiClassification.Props = keyof IshikiClassification.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface IsgyoClassification extends $ObjectTypeDefinition {
+export interface IshikiClassification extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'IsgyoClassification';
-  primaryKeyApiName: 'isicCode';
+  apiName: 'IshikiClassification';
+  primaryKeyApiName: 'classificationId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: IsgyoClassification.ObjectSet;
-    props: IsgyoClassification.Props;
-    linksType: IsgyoClassification.Links;
-    strictProps: IsgyoClassification.StrictProps;
-    requiredProps: 'isicCode';
-    apiName: 'IsgyoClassification';
-    description: 'An ISIC (International Standard Industrial Classification) code entry used to categorize business activity types.';
-    displayName: 'Isgyo Classification';
+    objectSet: IshikiClassification.ObjectSet;
+    props: IshikiClassification.Props;
+    linksType: IshikiClassification.Links;
+    strictProps: IshikiClassification.StrictProps;
+    requiredProps: 'classificationId';
+    apiName: 'IshikiClassification';
+    description: 'An ISIC industry classification code with its label and hierarchy level, used to categorize business records.';
+    displayName: 'ISIC Classification';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,30 +160,36 @@ export interface IsgyoClassification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       classification: $ObjectMetadata.Link<EigyoRecord, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'isicCode';
+    primaryKeyApiName: 'classificationId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationId'
+       */
+      classificationId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DivisionLabel'
-       */
-      divisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,33 @@ export interface IsgyoClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GroupLabel'
+       *   display name: 'HierarchyLevel'
        */
-      groupLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'LabelEn'
        */
-      isicCode: $PropertyDef<'string', 'non-nullable', 'single'>;
+      labelEn: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectionLabel'
+       *   display name: 'LabelJa'
        */
-      sectionLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      labelJa: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface IsgyoClassification extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.IsgyoClassification';
+    rid: 'ri.IshikiClassification';
     status: 'ACTIVE';
-    titleProperty: 'isicCode';
+    titleProperty: 'classificationId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const IsgyoClassification = {
+export const IshikiClassification = {
   type: 'object',
-  apiName: 'IsgyoClassification',
+  apiName: 'IshikiClassification',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'isicCode',
+  primaryKeyApiName: 'classificationId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.IsgyoClassification',
+    rid: 'ri.IshikiClassification',
   },
-} satisfies IsgyoClassification & { internalDoNotUseMetadata: { rid: string } } as IsgyoClassification;
+} satisfies IshikiClassification & { internalDoNotUseMetadata: { rid: string } } as IshikiClassification;

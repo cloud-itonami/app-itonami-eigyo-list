@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerEigyoRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,7 +50,7 @@ export namespace registerEigyoRecord {
     hasEmail: {
       displayName: 'HasEmail';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
     hasPhone: {
@@ -53,16 +59,40 @@ export namespace registerEigyoRecord {
       nullable: true;
       type: 'boolean';
     };
+    isicCode: {
+      displayName: 'IsicCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     observedAt: {
       displayName: 'ObservedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     osmUrl: {
       displayName: 'OsmUrl';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runId: {
+      displayName: 'RunId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     site: {
@@ -86,9 +116,11 @@ export namespace registerEigyoRecord {
   };
 
   /**
-   * Register a new business entity from an OpenStreetMap declaration into the directory, mapping its declared facets to the record schema.
+   * Create a new business record from an OSM observation, enforcing that no contact values are stored.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,13 +131,21 @@ export namespace registerEigyoRecord {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasEmail: ActionParam.PrimitiveType<'boolean'>;
+    readonly hasEmail?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly hasPhone?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly isicCode: ActionParam.PrimitiveType<'string'>;
+
     readonly observedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly osmUrl: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly runId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly site: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +157,7 @@ export namespace registerEigyoRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new business entity from an OpenStreetMap declaration into the directory, mapping its declared facets to the record schema.
+     * Create a new business record from an OSM observation, enforcing that no contact values are stored.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerEigyoRecord.Params,
@@ -132,21 +172,26 @@ export namespace registerEigyoRecord {
 }
 
 /**
- * Register a new business entity from an OpenStreetMap declaration into the directory, mapping its declared facets to the record schema.
+ * Create a new business record from an OSM observation, enforcing that no contact values are stored.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} hasEmail
+ * @param {ActionParam.PrimitiveType<"boolean">} [hasEmail]
  * @param {ActionParam.PrimitiveType<"boolean">} [hasPhone]
+ * @param {ActionParam.PrimitiveType<"string">} isicCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [observedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} osmUrl
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [runId]
  * @param {ActionParam.PrimitiveType<"string">} site
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,8 +199,8 @@ export namespace registerEigyoRecord {
 export interface registerEigyoRecord extends ActionDefinition<registerEigyoRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerEigyoRecord';
-    description: 'Register a new business entity from an OpenStreetMap declaration into the directory, mapping its declared facets to the record schema.';
-    displayName: 'Register Eigyo Record';
+    description: 'Create a new business record from an OSM observation, enforcing that no contact values are stored.';
+    displayName: 'Register Business Record';
     modifiedEntities: {
       EigyoRecord: {
         created: true;
