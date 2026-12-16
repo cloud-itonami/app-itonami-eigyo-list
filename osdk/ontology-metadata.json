@@ -1,31 +1,31 @@
 {
   "actionTypes": {
-    "activate-processing-cell": {
-      "apiName": "activate-processing-cell",
-      "description": "Toggle a processing cell definition to active or inactive state within the Clojure CLI pipeline.",
-      "displayName": "Activate Processing Cell",
+    "complete-shuushuu-run": {
+      "apiName": "complete-shuushuu-run",
+      "description": "Mark a collection run as completed and record final counts.",
+      "displayName": "Complete Collection Run",
       "operations": [
         {
-          "objectTypeApiName": "CellDefinition",
+          "objectTypeApiName": "ShuushuuRun",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "cellId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "cellName": {
+        "completedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "CellName",
+          "displayName": "CompletedAt",
           "required": true,
           "typeClasses": []
         },
@@ -109,39 +109,66 @@
             }
           }
         },
-        "inputSource": {
+        "isicMappedCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "IsicMappedCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InputSource",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordsCollected": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RecordsCollected",
           "required": true,
           "typeClasses": []
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "matchId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MatchId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "outputTarget": {
+        "runId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OutputTarget",
+          "displayName": "RunId",
+          "required": true,
+          "typeClasses": []
+        },
+        "runStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
           "required": true,
           "typeClasses": []
         },
@@ -164,13 +191,207 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.activate-processing-cell",
+      "rid": "ri.action.complete-shuushuu-run",
       "status": "ACTIVE"
     },
-    "classify-by-isic": {
-      "apiName": "classify-by-isic",
-      "description": "Assign an ISIC classification to an EigyoRecord based on the OSM-declared industry tags, without inferring from name or URL.",
-      "displayName": "Classify by ISIC",
+    "initiate-shuushuu-run": {
+      "apiName": "initiate-shuushuu-run",
+      "description": "Start a new OSM data collection run scoped to a region and ISIC code set.",
+      "displayName": "Initiate Collection Run",
+      "operations": [
+        {
+          "objectTypeApiName": "ShuushuuRun",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isicMappedCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "IsicMappedCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordsCollected": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RecordsCollected",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
+          "required": true,
+          "typeClasses": []
+        },
+        "runStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.initiate-shuushuu-run",
+      "status": "ACTIVE"
+    },
+    "map-isic-classification": {
+      "apiName": "map-isic-classification",
+      "description": "Assign or update the ISIC classification for a business record based on OSM tag mapping.",
+      "displayName": "Map ISIC Classification",
       "operations": [
         {
           "objectTypeApiName": "EigyoRecord",
@@ -178,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -273,7 +503,7 @@
           },
           "description": "",
           "displayName": "HasEmail",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "hasPhone": {
@@ -285,12 +515,30 @@
           "required": false,
           "typeClasses": []
         },
+        "isicCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IsicCode",
+          "required": true,
+          "typeClasses": []
+        },
         "observedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "ObservedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -301,6 +549,24 @@
           "description": "",
           "displayName": "OsmUrl",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
+          "required": false,
           "typeClasses": []
         },
         "site": {
@@ -331,514 +597,13 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.classify-by-isic",
-      "status": "ACTIVE"
-    },
-    "confirm-blueprint-match": {
-      "apiName": "confirm-blueprint-match",
-      "description": "Manually confirm a computed blueprint match, marking it as verified for downstream pipeline use.",
-      "displayName": "Confirm Blueprint Match",
-      "operations": [
-        {
-          "objectTypeApiName": "BlueprintMatch",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "blueprintId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BlueprintId",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": false,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isConfirmed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsConfirmed",
-          "required": true,
-          "typeClasses": []
-        },
-        "matchId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MatchId",
-          "required": true,
-          "typeClasses": []
-        },
-        "matchScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MatchScore",
-          "required": true,
-          "typeClasses": []
-        },
-        "matchedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "MatchedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.confirm-blueprint-match",
-      "status": "ACTIVE"
-    },
-    "match-to-blueprint": {
-      "apiName": "match-to-blueprint",
-      "description": "Compute a blueprint match between an EigyoRecord and a cloud-itonami blueprint, producing a scored alignment record.",
-      "displayName": "Match to Blueprint",
-      "operations": [
-        {
-          "objectTypeApiName": "BlueprintMatch",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "blueprintId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BlueprintId",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": false,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isConfirmed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsConfirmed",
-          "required": true,
-          "typeClasses": []
-        },
-        "matchId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MatchId",
-          "required": true,
-          "typeClasses": []
-        },
-        "matchScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MatchScore",
-          "required": true,
-          "typeClasses": []
-        },
-        "matchedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "MatchedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.match-to-blueprint",
-      "status": "ACTIVE"
-    },
-    "refresh-receipt-entry": {
-      "apiName": "refresh-receipt-entry",
-      "description": "Update the record count and metadata for a geographic receipt entry after new EigyoRecords have been indexed.",
-      "displayName": "Refresh Receipt Entry",
-      "operations": [
-        {
-          "objectTypeApiName": "ReceiptEntry",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "cityName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CityName",
-          "required": true,
-          "typeClasses": []
-        },
-        "countryCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CountryCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "districtName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DistrictName",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": false,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "receiptKey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReceiptKey",
-          "required": true,
-          "typeClasses": []
-        },
-        "recordCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RecordCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.refresh-receipt-entry",
+      "rid": "ri.action.map-isic-classification",
       "status": "ACTIVE"
     },
     "register-eigyo-record": {
       "apiName": "register-eigyo-record",
-      "description": "Register a new business entity from an OpenStreetMap declaration into the directory, mapping its declared facets to the record schema.",
-      "displayName": "Register Eigyo Record",
+      "description": "Create a new business record from an OSM observation, enforcing that no contact values are stored.",
+      "displayName": "Register Business Record",
       "operations": [
         {
           "objectTypeApiName": "EigyoRecord",
@@ -846,6 +611,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -941,7 +715,7 @@
           },
           "description": "",
           "displayName": "HasEmail",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "hasPhone": {
@@ -953,12 +727,30 @@
           "required": false,
           "typeClasses": []
         },
+        "isicCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IsicCode",
+          "required": true,
+          "typeClasses": []
+        },
         "observedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "ObservedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -969,6 +761,24 @@
           "description": "",
           "displayName": "OsmUrl",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
+          "required": false,
           "typeClasses": []
         },
         "site": {
@@ -1001,121 +811,298 @@
       },
       "rid": "ri.action.register-eigyo-record",
       "status": "ACTIVE"
+    },
+    "review-blueprint-match": {
+      "apiName": "review-blueprint-match",
+      "description": "Approve, reject, or expire a blueprint match after governance review.",
+      "displayName": "Review Blueprint Match",
+      "operations": [
+        {
+          "objectTypeApiName": "BlueprintMatch",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "blueprintId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BlueprintId",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "matchConfidence": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MatchConfidence",
+          "required": true,
+          "typeClasses": []
+        },
+        "matchId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MatchId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReviewedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.review-blueprint-match",
+      "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-eigyo-list under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BlueprintMatch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,20 +1111,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "matchedRecord",
+          "apiName": "match",
           "cardinality": "ONE",
-          "displayName": "matchedRecord",
+          "displayName": "match",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EigyoRecord.matched-to-blueprint.BlueprintMatch",
+          "linkTypeRid": "ri.EigyoRecord.eigyo-has-blueprint-match.BlueprintMatch",
           "objectTypeApiName": "EigyoRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "processingCells",
+          "apiName": "applicableMatches",
           "cardinality": "MANY",
-          "displayName": "processingCells",
-          "linkTypeRid": "ri.BlueprintMatch.processed-by-cell.CellDefinition",
-          "objectTypeApiName": "CellDefinition",
+          "displayName": "applicableMatches",
+          "linkTypeRid": "ri.BlueprintMatch.blueprint-match-in-region.ShuzokuRegion",
+          "objectTypeApiName": "ShuzokuRegion",
           "status": "ACTIVE"
         }
       ],
@@ -1145,7 +1132,7 @@
         "aliases": [],
         "apiName": "BlueprintMatch",
         "datasources": [],
-        "description": "A record of how an EigyoRecord aligns with a cloud-itonami blueprint, indicating relevance and match confidence.",
+        "description": "A record of how a business record aligns with a cloud-itonami-isic-NNNN blueprint, including match confidence and governance status.",
         "displayName": "Blueprint Match",
         "icon": {
           "color": "#2D72D2",
@@ -1161,6 +1148,18 @@
             },
             "displayName": "BlueprintId",
             "rid": "ri.BlueprintMatch.blueprintId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BlueprintMatch.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1227,12 +1226,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isConfirmed": {
+          "matchConfidence": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "IsConfirmed",
-            "rid": "ri.BlueprintMatch.isConfirmed",
+            "displayName": "MatchConfidence",
+            "rid": "ri.BlueprintMatch.matchConfidence",
             "status": {
               "type": "active"
             },
@@ -1251,24 +1250,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matchScore": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "MatchScore",
-            "rid": "ri.BlueprintMatch.matchScore",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BlueprintMatch.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matchedAt": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BlueprintMatch.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "MatchedAt",
-            "rid": "ri.BlueprintMatch.matchedAt",
+            "displayName": "ReviewedAt",
+            "rid": "ri.BlueprintMatch.reviewedAt",
             "status": {
               "type": "active"
             },
@@ -1306,196 +1317,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "CellDefinition": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "processedMatch",
-          "cardinality": "ONE",
-          "displayName": "processedMatch",
-          "foreignKeyPropertyApiName": "matchId",
-          "linkTypeRid": "ri.BlueprintMatch.processed-by-cell.CellDefinition",
-          "objectTypeApiName": "BlueprintMatch",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "CellDefinition",
-        "datasources": [],
-        "description": "A definition of a processing cell in the Clojure CLI pipeline, describing a unit of computation or data transformation.",
-        "displayName": "Cell Definition",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "cellId",
-        "properties": {
-          "cellId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CellId",
-            "rid": "ri.CellDefinition.cellId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cellName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CellName",
-            "rid": "ri.CellDefinition.cellName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.CellDefinition.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.CellDefinition.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.CellDefinition.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.CellDefinition.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "inputSource": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InputSource",
-            "rid": "ri.CellDefinition.inputSource",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.CellDefinition.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "matchId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MatchId",
-            "rid": "ri.CellDefinition.matchId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "outputTarget": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OutputTarget",
-            "rid": "ri.CellDefinition.outputTarget",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.CellDefinition.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.CellDefinition.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.CellDefinition",
-        "status": "ACTIVE",
-        "titleProperty": "cellId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
     "EigyoRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1507,32 +1332,51 @@
           "apiName": "classifiedRecords",
           "cardinality": "MANY",
           "displayName": "classifiedRecords",
-          "linkTypeRid": "ri.EigyoRecord.classified-by-isgyo.IsgyoClassification",
-          "objectTypeApiName": "IsgyoClassification",
+          "linkTypeRid": "ri.EigyoRecord.eigyo-has-ishiki.IshikiClassification",
+          "objectTypeApiName": "IshikiClassification",
           "status": "ACTIVE"
         },
         {
-          "apiName": "blueprintMatches",
+          "apiName": "matchedRecords",
           "cardinality": "MANY",
-          "displayName": "blueprintMatches",
-          "linkTypeRid": "ri.EigyoRecord.matched-to-blueprint.BlueprintMatch",
+          "displayName": "matchedRecords",
+          "linkTypeRid": "ri.EigyoRecord.eigyo-has-blueprint-match.BlueprintMatch",
           "objectTypeApiName": "BlueprintMatch",
           "status": "ACTIVE"
         },
         {
-          "apiName": "indexedRecords",
+          "apiName": "residentRecords",
           "cardinality": "MANY",
-          "displayName": "indexedRecords",
-          "linkTypeRid": "ri.EigyoRecord.indexed-under-receipt.ReceiptEntry",
-          "objectTypeApiName": "ReceiptEntry",
+          "displayName": "residentRecords",
+          "linkTypeRid": "ri.EigyoRecord.eigyo-in-region.ShuzokuRegion",
+          "objectTypeApiName": "ShuzokuRegion",
           "status": "ACTIVE"
         },
         {
-          "apiName": "residentEntries",
-          "cardinality": "MANY",
-          "displayName": "residentEntries",
-          "linkTypeRid": "ri.EigyoRecord.aggregated-in-resident.ResidentEntry",
-          "objectTypeApiName": "ResidentEntry",
+          "apiName": "producingRun",
+          "cardinality": "ONE",
+          "displayName": "producingRun",
+          "foreignKeyPropertyApiName": "runId",
+          "linkTypeRid": "ri.ShuushuuRun.shuushuu-run-produced.EigyoRecord",
+          "objectTypeApiName": "ShuushuuRun",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.eigyo-list-to-repository-anchor.EigyoRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.eigyo-list-to-canonical-parent.EigyoRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1540,8 +1384,8 @@
         "aliases": [],
         "apiName": "EigyoRecord",
         "datasources": [],
-        "description": "A single business entity declared in OpenStreetMap, representing who exists, what trade they conduct, and which facets they have publicly declared.",
-        "displayName": "Eigyo Record",
+        "description": "A single business entity declared in OpenStreetMap, mapped to ISIC classification. Holds only presence flags for contact channels, never raw values.",
+        "displayName": "Business Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1550,6 +1394,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EigyoRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1634,6 +1490,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isicCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IsicCode",
+            "rid": "ri.EigyoRecord.isicCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "observedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1646,12 +1514,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EigyoRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "osmUrl": {
             "dataType": {
               "type": "string"
             },
             "displayName": "OsmUrl",
             "rid": "ri.EigyoRecord.osmUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EigyoRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunId",
+            "rid": "ri.EigyoRecord.runId",
             "status": {
               "type": "active"
             },
@@ -1701,10 +1605,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "IsgyoClassification": {
+    "IshikiClassification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1717,217 +1621,43 @@
           "cardinality": "ONE",
           "displayName": "classification",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EigyoRecord.classified-by-isgyo.IsgyoClassification",
+          "linkTypeRid": "ri.EigyoRecord.eigyo-has-ishiki.IshikiClassification",
           "objectTypeApiName": "EigyoRecord",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "IsgyoClassification",
+        "apiName": "IshikiClassification",
         "datasources": [],
-        "description": "An ISIC (International Standard Industrial Classification) code entry used to categorize business activity types.",
-        "displayName": "Isgyo Classification",
+        "description": "An ISIC industry classification code with its label and hierarchy level, used to categorize business records.",
+        "displayName": "ISIC Classification",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "isicCode",
+        "primaryKey": "classificationId",
         "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.IsgyoClassification.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "divisionLabel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DivisionLabel",
-            "rid": "ri.IsgyoClassification.divisionLabel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IshikiClassification.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.IsgyoClassification.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
+          "classificationId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntityId",
-            "rid": "ri.IsgyoClassification.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.IsgyoClassification.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.IsgyoClassification.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "groupLabel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GroupLabel",
-            "rid": "ri.IsgyoClassification.groupLabel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isicCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IsicCode",
-            "rid": "ri.IsgyoClassification.isicCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sectionLabel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SectionLabel",
-            "rid": "ri.IsgyoClassification.sectionLabel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.IsgyoClassification.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.IsgyoClassification.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.IsgyoClassification",
-        "status": "ACTIVE",
-        "titleProperty": "isicCode"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "ReceiptEntry": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "receiptEntry",
-          "cardinality": "ONE",
-          "displayName": "receiptEntry",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EigyoRecord.indexed-under-receipt.ReceiptEntry",
-          "objectTypeApiName": "EigyoRecord",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "ReceiptEntry",
-        "datasources": [],
-        "description": "A geographic receipt record keyed by ISO 3166-1 alpha-2 country code and city/district, used to organize the global directory by location.",
-        "displayName": "Receipt Entry",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "receiptKey",
-        "properties": {
-          "cityName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CityName",
-            "rid": "ri.ReceiptEntry.cityName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "countryCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CountryCode",
-            "rid": "ri.ReceiptEntry.countryCode",
+            "displayName": "ClassificationId",
+            "rid": "ri.IshikiClassification.classificationId",
             "status": {
               "type": "active"
             },
@@ -1939,19 +1669,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ReceiptEntry.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "districtName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DistrictName",
-            "rid": "ri.ReceiptEntry.districtName",
+            "rid": "ri.IshikiClassification.createdAt",
             "status": {
               "type": "active"
             },
@@ -1963,7 +1681,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ReceiptEntry.egressPermitted",
+            "rid": "ri.IshikiClassification.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1975,7 +1693,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.ReceiptEntry.entityId",
+            "rid": "ri.IshikiClassification.entityId",
             "status": {
               "type": "active"
             },
@@ -1987,7 +1705,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ReceiptEntry.executionMode",
+            "rid": "ri.IshikiClassification.executionMode",
             "status": {
               "type": "active"
             },
@@ -1999,31 +1717,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ReceiptEntry.governanceStatus",
+            "rid": "ri.IshikiClassification.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receiptKey": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReceiptKey",
-            "rid": "ri.ReceiptEntry.receiptKey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "recordCount": {
+          "hierarchyLevel": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "RecordCount",
-            "rid": "ri.ReceiptEntry.recordCount",
+            "displayName": "HierarchyLevel",
+            "rid": "ri.IshikiClassification.hierarchyLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "labelEn": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LabelEn",
+            "rid": "ri.IshikiClassification.labelEn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "labelJa": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LabelJa",
+            "rid": "ri.IshikiClassification.labelJa",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IshikiClassification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IshikiClassification.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2035,7 +1789,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.ReceiptEntry.updatedAt",
+            "rid": "ri.IshikiClassification.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2047,7 +1801,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.ReceiptEntry.validationDigest",
+            "rid": "ri.IshikiClassification.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2055,16 +1809,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ReceiptEntry",
+        "rid": "ri.IshikiClassification",
         "status": "ACTIVE",
-        "titleProperty": "receiptKey"
+        "titleProperty": "classificationId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ResidentEntry": {
+    "ShuushuuRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2073,35 +1827,58 @@
       },
       "linkTypes": [
         {
-          "apiName": "aggregatedRecord",
-          "cardinality": "ONE",
-          "displayName": "aggregatedRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EigyoRecord.aggregated-in-resident.ResidentEntry",
+          "apiName": "collectedRecords",
+          "cardinality": "MANY",
+          "displayName": "collectedRecords",
+          "linkTypeRid": "ri.ShuushuuRun.shuushuu-run-produced.EigyoRecord",
           "objectTypeApiName": "EigyoRecord",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ResidentEntry",
+        "apiName": "ShuushuuRun",
         "datasources": [],
-        "description": "A resident-level aggregation record used for the resident.cljk pipeline, grouping businesses by local administrative divisions.",
-        "displayName": "Resident Entry",
+        "description": "A single execution of the OSM data collection pipeline, tracking scope, duration, and results.",
+        "displayName": "Collection Run",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "residentKey",
+        "primaryKey": "runId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShuushuuRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.ShuushuuRun.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ResidentEntry.createdAt",
+            "rid": "ri.ShuushuuRun.createdAt",
             "status": {
               "type": "active"
             },
@@ -2113,19 +1890,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ResidentEntry.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.ResidentEntry.entityId",
+            "rid": "ri.ShuushuuRun.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -2137,7 +1902,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ResidentEntry.executionMode",
+            "rid": "ri.ShuushuuRun.executionMode",
             "status": {
               "type": "active"
             },
@@ -2149,19 +1914,262 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ResidentEntry.governanceStatus",
+            "rid": "ri.ShuushuuRun.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRefreshedAt": {
+          "isicMappedCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "IsicMappedCount",
+            "rid": "ri.ShuushuuRun.isicMappedCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShuushuuRun.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordsCollected": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RecordsCollected",
+            "rid": "ri.ShuushuuRun.recordsCollected",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShuushuuRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunId",
+            "rid": "ri.ShuushuuRun.runId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunStatus",
+            "rid": "ri.ShuushuuRun.runStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastRefreshedAt",
-            "rid": "ri.ResidentEntry.lastRefreshedAt",
+            "displayName": "StartedAt",
+            "rid": "ri.ShuushuuRun.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ShuushuuRun.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ShuushuuRun.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ShuushuuRun",
+        "status": "ACTIVE",
+        "titleProperty": "runId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ShuzokuRegion": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "region",
+          "cardinality": "ONE",
+          "displayName": "region",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EigyoRecord.eigyo-in-region.ShuzokuRegion",
+          "objectTypeApiName": "EigyoRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "regionRef4",
+          "cardinality": "ONE",
+          "displayName": "regionRef4",
+          "foreignKeyPropertyApiName": "matchId",
+          "linkTypeRid": "ri.BlueprintMatch.blueprint-match-in-region.ShuzokuRegion",
+          "objectTypeApiName": "BlueprintMatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ShuzokuRegion",
+        "datasources": [],
+        "description": "A geographic region (country or sub-national area) used to scope business records and blueprint applicability.",
+        "displayName": "Region",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "regionId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShuzokuRegion.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ShuzokuRegion.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ShuzokuRegion.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ShuzokuRegion.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ShuzokuRegion.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ShuzokuRegion.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "matchId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MatchId",
+            "rid": "ri.ShuzokuRegion.matchId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShuzokuRegion.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2173,31 +2181,55 @@
               "type": "integer"
             },
             "displayName": "PopulationEstimate",
-            "rid": "ri.ResidentEntry.populationEstimate",
+            "rid": "ri.ShuzokuRegion.populationEstimate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionCode": {
+          "regionId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionCode",
-            "rid": "ri.ResidentEntry.regionCode",
+            "displayName": "RegionId",
+            "rid": "ri.ShuzokuRegion.regionId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "residentKey": {
+          "regionNameEn": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResidentKey",
-            "rid": "ri.ResidentEntry.residentKey",
+            "displayName": "RegionNameEn",
+            "rid": "ri.ShuzokuRegion.regionNameEn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionNameJa": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegionNameJa",
+            "rid": "ri.ShuzokuRegion.regionNameJa",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShuzokuRegion.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2209,7 +2241,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.ResidentEntry.updatedAt",
+            "rid": "ri.ShuzokuRegion.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2221,7 +2253,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.ResidentEntry.validationDigest",
+            "rid": "ri.ShuzokuRegion.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2229,59 +2261,181 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ResidentEntry",
+        "rid": "ri.ShuzokuRegion",
         "status": "ACTIVE",
-        "titleProperty": "residentKey"
+        "titleProperty": "regionId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "eigyoListGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "eigyoListGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.eigyo-list-to-repository-anchor.EigyoRecord",
+          "objectTypeApiName": "EigyoRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "eigyoListDomainItems",
+          "cardinality": "MANY",
+          "displayName": "eigyoListDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.eigyo-list-to-canonical-parent.EigyoRecord",
+          "objectTypeApiName": "EigyoRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiEigyoList",
-    "description": "Ontology for the global business directory assembled from OpenStreetMap declarations, matched against ISIC codes and cloud-itonami blueprints, serving as a targeting index rather than a contact databa",
+    "description": "A registry of businesses declared in OpenStreetMap, mapped to ISIC codes and cross-referenced against cloud-itonami blueprints, without inferring industry from names or URLs.",
     "displayName": "Eigyo List — Global Business Registry",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-eigyo-list-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

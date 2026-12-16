@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EigyoRecord } from './EigyoRecord.js';
+import type { BlueprintMatch } from './BlueprintMatch.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,50 +16,42 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ReceiptEntry {
+export namespace ShuzokuRegion {
   export type PropertyKeys =
-    | 'cityName'
-    | 'countryCode'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'districtName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'receiptKey'
-    | 'recordCount'
+    | 'matchId'
+    | 'ontologyVerificationState'
+    | 'populationEstimate'
+    | 'regionId'
+    | 'regionNameEn'
+    | 'regionNameJa'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly receiptEntry: $SingleLinkAccessor<EigyoRecord>;
+    readonly region: $SingleLinkAccessor<EigyoRecord>;
+    readonly regionRef4: $SingleLinkAccessor<BlueprintMatch>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CityName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cityName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CountryCode'
-     */
-    readonly countryCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DistrictName'
-     */
-    readonly districtName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +79,45 @@ export namespace ReceiptEntry {
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptKey'
+     *   display name: 'MatchId'
      */
-    readonly receiptKey: $PropType['string'];
+    readonly matchId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PopulationEstimate'
+     */
+    readonly populationEstimate: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegionId'
+     */
+    readonly regionId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegionNameEn'
+     */
+    readonly regionNameEn: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegionNameJa'
+     */
+    readonly regionNameJa: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +133,35 @@ export namespace ReceiptEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ReceiptEntry, ReceiptEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<ShuzokuRegion, ShuzokuRegion.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReceiptEntry.Props = keyof ReceiptEntry.Props,
-  > = $Osdk.Instance<ReceiptEntry, OPTIONS, K>;
+    K extends keyof ShuzokuRegion.Props = keyof ShuzokuRegion.Props,
+  > = $Osdk.Instance<ShuzokuRegion, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReceiptEntry.Props = keyof ReceiptEntry.Props,
+    K extends keyof ShuzokuRegion.Props = keyof ShuzokuRegion.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ReceiptEntry extends $ObjectTypeDefinition {
+export interface ShuzokuRegion extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ReceiptEntry';
-  primaryKeyApiName: 'receiptKey';
+  apiName: 'ShuzokuRegion';
+  primaryKeyApiName: 'regionId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ReceiptEntry.ObjectSet;
-    props: ReceiptEntry.Props;
-    linksType: ReceiptEntry.Links;
-    strictProps: ReceiptEntry.StrictProps;
-    requiredProps: 'receiptKey';
-    apiName: 'ReceiptEntry';
-    description: 'A geographic receipt record keyed by ISO 3166-1 alpha-2 country code and city/district, used to organize the global directory by location.';
-    displayName: 'Receipt Entry';
+    objectSet: ShuzokuRegion.ObjectSet;
+    props: ShuzokuRegion.Props;
+    linksType: ShuzokuRegion.Links;
+    strictProps: ShuzokuRegion.StrictProps;
+    requiredProps: 'regionId';
+    apiName: 'ShuzokuRegion';
+    description: 'A geographic region (country or sub-national area) used to scope business records and blueprint applicability.';
+    displayName: 'Region';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,42 +169,31 @@ export interface ReceiptEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      receiptEntry: $ObjectMetadata.Link<EigyoRecord, false>;
+      region: $ObjectMetadata.Link<EigyoRecord, false>;
+      regionRef4: $ObjectMetadata.Link<BlueprintMatch, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'receiptKey';
+    primaryKeyApiName: 'regionId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CityName'
+       *   display name: 'CanonicalTargetId'
        */
-      cityName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CountryCode'
-       */
-      countryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DistrictName'
-       */
-      districtName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +221,45 @@ export interface ReceiptEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptKey'
+       *   display name: 'MatchId'
        */
-      receiptKey: $PropertyDef<'string', 'non-nullable', 'single'>;
+      matchId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordCount'
+       *   display name: 'OntologyVerificationState'
        */
-      recordCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PopulationEstimate'
+       */
+      populationEstimate: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegionId'
+       */
+      regionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegionNameEn'
+       */
+      regionNameEn: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegionNameJa'
+       */
+      regionNameJa: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +273,21 @@ export interface ReceiptEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ReceiptEntry';
+    rid: 'ri.ShuzokuRegion';
     status: 'ACTIVE';
-    titleProperty: 'receiptKey';
+    titleProperty: 'regionId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ReceiptEntry = {
+export const ShuzokuRegion = {
   type: 'object',
-  apiName: 'ReceiptEntry',
+  apiName: 'ShuzokuRegion',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'receiptKey',
+  primaryKeyApiName: 'regionId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ReceiptEntry',
+    rid: 'ri.ShuzokuRegion',
   },
-} satisfies ReceiptEntry & { internalDoNotUseMetadata: { rid: string } } as ReceiptEntry;
+} satisfies ShuzokuRegion & { internalDoNotUseMetadata: { rid: string } } as ShuzokuRegion;

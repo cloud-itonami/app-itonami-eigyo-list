@@ -8,14 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace matchToBlueprint {
+export namespace completeShuushuuRun {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    blueprintId: {
-      displayName: 'BlueprintId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,12 +35,6 @@ export namespace matchToBlueprint {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,29 +47,47 @@ export namespace matchToBlueprint {
       nullable: false;
       type: 'string';
     };
-    isConfirmed: {
-      displayName: 'IsConfirmed';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    matchedAt: {
-      displayName: 'MatchedAt';
+    isicMappedCount: {
+      displayName: 'IsicMappedCount';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'integer';
     };
-    matchId: {
-      displayName: 'MatchId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    recordsCollected: {
+      displayName: 'RecordsCollected';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runId: {
+      displayName: 'RunId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    matchScore: {
-      displayName: 'MatchScore';
+    runStatus: {
+      displayName: 'RunStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +104,34 @@ export namespace matchToBlueprint {
   };
 
   /**
-   * Compute a blueprint match between an EigyoRecord and a cloud-itonami blueprint, producing a scored alignment record.
+   * Mark a collection run as completed and record final counts.
    */
   export interface Params {
-    readonly blueprintId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isConfirmed: ActionParam.PrimitiveType<'boolean'>;
+    readonly isicMappedCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly matchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly matchId: ActionParam.PrimitiveType<'string'>;
+    readonly recordsCollected: ActionParam.PrimitiveType<'integer'>;
 
-    readonly matchScore: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly runId: ActionParam.PrimitiveType<'string'>;
+
+    readonly runStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace matchToBlueprint {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compute a blueprint match between an EigyoRecord and a cloud-itonami blueprint, producing a scored alignment record.
+     * Mark a collection run as completed and record final counts.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: matchToBlueprint.Params,
+      args: completeShuushuuRun.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<matchToBlueprint.Params>,
+      args: ReadonlyArray<completeShuushuuRun.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Compute a blueprint match between an EigyoRecord and a cloud-itonami blueprint, producing a scored alignment record.
+ * Mark a collection run as completed and record final counts.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} blueprintId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isConfirmed
- * @param {ActionParam.PrimitiveType<"timestamp">} [matchedAt]
- * @param {ActionParam.PrimitiveType<"string">} matchId
- * @param {ActionParam.PrimitiveType<"double">} matchScore
+ * @param {ActionParam.PrimitiveType<"integer">} [isicMappedCount]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} recordsCollected
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} runId
+ * @param {ActionParam.PrimitiveType<"string">} [runStatus]
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface matchToBlueprint extends ActionDefinition<matchToBlueprint.Signatures> {
+export interface completeShuushuuRun extends ActionDefinition<completeShuushuuRun.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'matchToBlueprint';
-    description: 'Compute a blueprint match between an EigyoRecord and a cloud-itonami blueprint, producing a scored alignment record.';
-    displayName: 'Match to Blueprint';
+    apiName: 'completeShuushuuRun';
+    description: 'Mark a collection run as completed and record final counts.';
+    displayName: 'Complete Collection Run';
     modifiedEntities: {
-      BlueprintMatch: {
+      ShuushuuRun: {
         created: true;
         modified: false;
       };
     };
-    parameters: matchToBlueprint.ParamsDefinition;
-    rid: 'ri.action.match-to-blueprint';
+    parameters: completeShuushuuRun.ParamsDefinition;
+    rid: 'ri.action.complete-shuushuu-run';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'match-to-blueprint';
+    unsanitizedApiName: 'complete-shuushuu-run';
 
-    signatures: matchToBlueprint.Signatures;
+    signatures: completeShuushuuRun.Signatures;
   };
-  apiName: 'matchToBlueprint';
+  apiName: 'completeShuushuuRun';
   type: 'action';
-  unsanitizedApiName: 'match-to-blueprint';
+  unsanitizedApiName: 'complete-shuushuu-run';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const matchToBlueprint: matchToBlueprint = {
-  apiName: 'matchToBlueprint',
+export const completeShuushuuRun: completeShuushuuRun = {
+  apiName: 'completeShuushuuRun',
   type: 'action',
-  unsanitizedApiName: 'match-to-blueprint',
+  unsanitizedApiName: 'complete-shuushuu-run',
   osdkMetadata: $osdkMetadata,
 };

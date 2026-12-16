@@ -8,9 +8,15 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace classifyByIsic {
+export namespace mapIsicClassification {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,7 +50,7 @@ export namespace classifyByIsic {
     hasEmail: {
       displayName: 'HasEmail';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
     hasPhone: {
@@ -53,16 +59,40 @@ export namespace classifyByIsic {
       nullable: true;
       type: 'boolean';
     };
+    isicCode: {
+      displayName: 'IsicCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     observedAt: {
       displayName: 'ObservedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     osmUrl: {
       displayName: 'OsmUrl';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runId: {
+      displayName: 'RunId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     site: {
@@ -86,9 +116,11 @@ export namespace classifyByIsic {
   };
 
   /**
-   * Assign an ISIC classification to an EigyoRecord based on the OSM-declared industry tags, without inferring from name or URL.
+   * Assign or update the ISIC classification for a business record based on OSM tag mapping.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,13 +131,21 @@ export namespace classifyByIsic {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasEmail: ActionParam.PrimitiveType<'boolean'>;
+    readonly hasEmail?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly hasPhone?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly isicCode: ActionParam.PrimitiveType<'string'>;
+
     readonly observedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly osmUrl: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly runId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly site: ActionParam.PrimitiveType<'string'>;
 
@@ -117,68 +157,73 @@ export namespace classifyByIsic {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign an ISIC classification to an EigyoRecord based on the OSM-declared industry tags, without inferring from name or URL.
+     * Assign or update the ISIC classification for a business record based on OSM tag mapping.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: classifyByIsic.Params,
+      args: mapIsicClassification.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<classifyByIsic.Params>,
+      args: ReadonlyArray<mapIsicClassification.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Assign an ISIC classification to an EigyoRecord based on the OSM-declared industry tags, without inferring from name or URL.
+ * Assign or update the ISIC classification for a business record based on OSM tag mapping.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} hasEmail
+ * @param {ActionParam.PrimitiveType<"boolean">} [hasEmail]
  * @param {ActionParam.PrimitiveType<"boolean">} [hasPhone]
+ * @param {ActionParam.PrimitiveType<"string">} isicCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [observedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} osmUrl
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [runId]
  * @param {ActionParam.PrimitiveType<"string">} site
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface classifyByIsic extends ActionDefinition<classifyByIsic.Signatures> {
+export interface mapIsicClassification extends ActionDefinition<mapIsicClassification.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'classifyByIsic';
-    description: 'Assign an ISIC classification to an EigyoRecord based on the OSM-declared industry tags, without inferring from name or URL.';
-    displayName: 'Classify by ISIC';
+    apiName: 'mapIsicClassification';
+    description: 'Assign or update the ISIC classification for a business record based on OSM tag mapping.';
+    displayName: 'Map ISIC Classification';
     modifiedEntities: {
       EigyoRecord: {
         created: true;
         modified: false;
       };
     };
-    parameters: classifyByIsic.ParamsDefinition;
-    rid: 'ri.action.classify-by-isic';
+    parameters: mapIsicClassification.ParamsDefinition;
+    rid: 'ri.action.map-isic-classification';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'classify-by-isic';
+    unsanitizedApiName: 'map-isic-classification';
 
-    signatures: classifyByIsic.Signatures;
+    signatures: mapIsicClassification.Signatures;
   };
-  apiName: 'classifyByIsic';
+  apiName: 'mapIsicClassification';
   type: 'action';
-  unsanitizedApiName: 'classify-by-isic';
+  unsanitizedApiName: 'map-isic-classification';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const classifyByIsic: classifyByIsic = {
-  apiName: 'classifyByIsic',
+export const mapIsicClassification: mapIsicClassification = {
+  apiName: 'mapIsicClassification',
   type: 'action',
-  unsanitizedApiName: 'classify-by-isic',
+  unsanitizedApiName: 'map-isic-classification',
   osdkMetadata: $osdkMetadata,
 };
